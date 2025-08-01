@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan 2025 Calendar - Bangladesh</title>
+  <style>
+    body {
+      background-image: url("images2/ramadan2.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .day {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+    .day.past {
+      background-color: #ffcccc;
+    }
+    .header {
+      grid-column: span 7;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .current-day {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="color: red; font-size:xx-large;">Ramadan 2025 Calendar for Bangladesh</h1>
+  <div id="current-day" class="current-day"></div>
+  <div class="calendar" id="calendar"></div>
+
+  <script>
+    const ramadanStart = new Date('2025-03-02'); 
+    const ramadanDays = 30;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); 
+
+    
+    let currentDay = Math.ceil((today - ramadanStart) / (1000 * 60 * 60 * 24));
+
+    if (currentDay < 1 || currentDay > ramadanDays) {
+      document.getElementById("current-day").textContent = "Ramadan is not active today.";
+    } else {
+      document.getElementById("current-day").textContent = `Today is Ramadan Day ${currentDay}`;
+    }
+
+    
+    const calendarContainer = document.getElementById('calendar');
+
+    for (let i = 1; i <= ramadanDays; i++) {
+      const dayDiv = document.createElement('div');
+      dayDiv.classList.add('day');
+      dayDiv.textContent = `Day ${i} - ${(new Date(ramadanStart.getTime() + (i - 1) * 24 * 60 * 60 * 1000)).toLocaleDateString('en-GB')}`;
+      
+      
+      if (i <= currentDay) {
+        dayDiv.classList.add('past');
+      }
+
+      calendarContainer.appendChild(dayDiv);
+    }
+  </script>
+</body>
+</html>
